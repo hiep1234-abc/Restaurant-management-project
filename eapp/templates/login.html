@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng nhập - Hệ thống Quản lý Nhà hàng</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Roboto, Arial, sans-serif; color: #000; background: #fff;
+           min-height: 100vh; display: flex; flex-direction: column; }
+
+    header { background: #d9d9d9; padding: 20px; }
+    header h1 { font-size: 22px; font-weight: 400; }
+
+    main { flex: 1; display: flex; justify-content: center; align-items: flex-start; padding: 20px; }
+    .login-box { width: 100%; max-width: 282px; min-height: 188px; border: 1px solid #555; padding: 40px 12px 23px; }
+
+    .row { display: flex; align-items: center; margin-bottom: 18px; font-size: 12px; }
+    .row label { width: 73px; text-align: right; margin-right: 13px; }
+    .row input { flex: 1; min-width: 0; height: 18px; background: #d9d9d9; border: 1px solid #777; padding: 0 4px; }
+
+    .btn-login { display: block; width: 159px; height: 30px; margin: 40px auto 0;
+                 background: #d9d9d9; border: none; font-size: 12px; cursor: pointer; }
+    .btn-login:hover { background: #c4c4c4; }
+    .success { color: #070; font-size: 12px; text-align: center; margin-bottom: 14px; }
+    .error { color: #c00; font-size: 12px; text-align: center; margin-bottom: 14px; }
+
+    footer { border-top: 1px solid #555; padding: 10px 11px; display: flex; flex-wrap: wrap;
+             justify-content: space-between; gap: 10px; }
+    footer small { font-size: 12px; }
+    nav { display: flex; flex-wrap: wrap; gap: 28px; }
+    nav button { background: none; border: none; font-size: 16px; padding: 0 2px; cursor: pointer; }
+    nav button.active { background: #5c5454; color: #00e5ff; }
+</style>
+</head>
+<body>
+    <header>
+        <h1>HỆ THỐNG QUẢN LÝ NHÀ HÀNG</h1>
+    </header>
+
+    <main>
+        <form class="login-box" method="post" action="{{ url_for('login_process', next=request.args.get('next')) }}">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, m in messages %}<p class="{{ 'success' if category == 'success' else 'error' }}">{{ m }}</p>{% endfor %}
+            {% endwith %}
+            {% if err_msg %}<p class="error" role="alert">{{ err_msg }}</p>{% endif %}
+
+            <div class="row">
+                <label for="username">Username :</label>
+                <input type="text" id="username" name="username" autocomplete="username" value="{{ username or '' }}" required>
+            </div>
+            <div class="row">
+                <label for="password">Password :</label>
+                <input type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn-login">Đăng Nhập</button>
+            <p style="text-align:center;font-size:12px;margin-top:12px"><a href="/register">Đăng ký tài khoản</a></p>
+        </form>
+    </main>
+
+
+</body>
+</html>
