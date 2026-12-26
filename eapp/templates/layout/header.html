@@ -1,19 +1,39 @@
 <nav class="navbar navbar-expand-sm bg-dark navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">Quản lý Nhà hàng</a>
-
-        {% if current_user.is_authenticated %}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#collapsibleNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="collapsibleNavbar">
             <ul class="navbar-nav me-auto">
-                {% for url, label in [('/tables', 'Bàn ăn'), ('/orders', 'Gọi món'),
-                                      ('/kitchen', 'Bếp'), ('/cart', 'Thanh toán'),('/admin', 'Quản trị & Thống kê')] %}
-                    <li class="nav-item">
-                        <a class="nav-link {% if request.path == url %}active{% endif %}" href="{{ url }}">{{ label }}</a>
-                    </li>
-                {% endfor %}
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Gọi món</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/bep">Bếp</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/thanh-toan">Thanh toán</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning" href="/admin">Quản trị & Thống kê</a>
+                </li>
+                {% if current_user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link text-success" href="/">Chào {{ current_user.ho_ten }}!</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-danger" href="/logout">Đăng xuất</a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link text-info" href="/register">Đăng ký</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-success" href="/login">Đăng nhập</a>
+                </li>
+                {% endif %}
             </ul>
-            <span class="text-white me-3">Xin chào, {{ current_user.name }}</span>
-            <a class="btn btn-outline-light btn-sm" href="/logout">Đăng xuất</a>
-        {% endif %}
+        </div>
     </div>
 </nav>
-
